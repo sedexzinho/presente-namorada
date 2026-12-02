@@ -2,7 +2,7 @@ import { HeartIcon } from "./HeartIcon";
 import { FloatingPetals } from "./FloatingPetals";
 
 export const BirthdayMessage = () => (
-  <section className="relative py-28 px-6 bg-gradient-romance overflow-hidden">
+  <section className="birthday-finale relative py-28 px-6 bg-gradient-romance overflow-hidden">
     <FloatingPetals />
     <div className="relative max-w-2xl mx-auto bg-card/80 backdrop-blur-sm rounded-3xl p-10 md:p-16 shadow-petal animate-fade-up text-center">
       <div className="flex justify-center mb-6">
