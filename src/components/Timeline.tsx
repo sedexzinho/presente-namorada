@@ -98,7 +98,7 @@ const defaultMoments = [
 ];
 
 export const Timeline = () => (
-  <section className="py-24 px-6 bg-gradient-soft relative">
+  <section id="historia" className="py-24 px-6 bg-gradient-soft relative">
     <div className="max-w-6xl mx-auto">
       <div className="text-center mb-20 animate-fade-up">
         <p className="font-script text-2xl text-primary mb-2">Nossa história</p>
