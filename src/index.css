@@ -1,21 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@500;700&family=Inter:wght@300;400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@500;700&family=Inter:wght@300;400;500&display=swap');
 
 @layer base {
   :root {
-    --background: 222 47% 8%;
+    --background: 327 26% 9%;
     --foreground: 210 40% 96%;
 
-    --card: 222 45% 12%;
+    --card: 325 23% 15%;
     --card-foreground: 210 40% 96%;
 
     --popover: 222 45% 12%;
     --popover-foreground: 210 40% 96%;
 
-    --primary: 210 90% 70%;
+    --primary: 345 68% 80%;
     --primary-foreground: 222 47% 10%;
     --primary-glow: 200 95% 75%;
 
@@ -40,12 +41,12 @@
 
     --radius: 1rem;
 
-    --gradient-romance: linear-gradient(135deg, hsl(225 60% 12%) 0%, hsl(215 70% 20%) 50%, hsl(205 80% 30%) 100%);
-    --gradient-soft: linear-gradient(180deg, hsl(222 47% 8%) 0%, hsl(220 50% 14%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(200 95% 75%), hsl(220 90% 60%));
+    --gradient-romance: radial-gradient(ellipse at 78% 40%, #713c54 0%, transparent 54%), linear-gradient(145deg, #211522, #391e32 72%, #241824);
+    --gradient-soft: linear-gradient(180deg, #291a26, #1d141c);
+    --gradient-gold: linear-gradient(120deg, #fff1dc, #efb4bc 75%, #dd9daf);
 
-    --shadow-soft: 0 10px 40px -10px hsl(210 90% 50% / 0.3);
-    --shadow-petal: 0 20px 60px -20px hsl(210 90% 60% / 0.4);
+    --shadow-soft: 0 10px 40px -10px hsl(330 35% 4% / 0.52);
+    --shadow-petal: 0 20px 60px -20px hsl(330 35% 4% / 0.52);
     --shadow-glow: 0 0 80px hsl(200 95% 75% / 0.35);
 
     --transition-smooth: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
@@ -106,3 +107,15 @@
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-fade-up { animation: fade-up 1s ease-out both; }
 .animate-shimmer { animation: shimmer 3s ease-in-out infinite; }
+
+main article {
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-top: 3px solid hsl(var(--primary) / 0.65);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
