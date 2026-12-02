@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { HeartIcon } from "./HeartIcon";
+
+
 
 // TODO: Substitua pelos textos que você já escreveu para ela
 const letters = [
@@ -93,85 +93,19 @@ Te amo muito!`,
      },
    ];
 
-   export const Letters = () => {
-     const [showingLetter, setShowingLetter] = useState<'first' | null>(null);
-
-     const birthdayIndex = letters.length - 1; // last one
-     const firstIndex = 0; // first one
-
-     if (showingLetter === 'first') {
-       return (
-         <section className="py-24 px-6 bg-background">
-           <div className="max-w-2xl mx-auto">
-             <article className="bg-card/80 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-soft animate-fade-up">
-               <div className="flex items-center gap-3 mb-4">
-                 <button
-                   onClick={() => setShowingLetter(null)}
-                   className="text-primary hover:text-primary/80 transition-colors"
-                   aria-label="Voltar"
-                 >
-                   ←
-                 </button>
-                 <HeartIcon className="w-5 h-5 text-primary" />
-                 <h3 className="text-2xl md:text-3xl text-foreground">
-                   {letters[firstIndex].title}
-                 </h3>
-               </div>
-               <p className="text-foreground/80 leading-relaxed text-lg italic font-light whitespace-pre-line">
-                 {letters[firstIndex].body}
-               </p>
-             </article>
-           </div>
-         </section>
-       );
-     }
-
-     return (
-       <section className="py-24 px-6 bg-background">
-       <div className="max-w-2xl mx-auto">
-         <div className="text-center mb-16 animate-fade-up">
-           <p className="font-script text-2xl text-primary mb-2">
-             Meus textinhos favoritos
-           </p>
-           <h2 className="text-4xl md:text-5xl text-foreground">
-             Os textinhos mais lindos que você já me mandou
-           </h2>
-           <p className="text-xl md:text-2xl text-foreground/70 mt-4 italic">
-             Amor, cada texto aqui está exatamente igual aos que você mandou(até os erros de escritas), eu quis deixar assim de próposito porque queria manter a originalidade ksks
-           </p>
-           <div className="flex justify-center mt-6">
-             <div className="h-px w-24 bg-gradient-gold" />
-           </div>
-         </div>
-
-         <div className="space-y-12">
-           {letters.map((l, i) => (
-             <article
-               key={i}
-               className="bg-card/80 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-soft animate-fade-up"
-             >
-               <div className="flex items-center gap-3 mb-4">
-                 <HeartIcon className="w-5 h-5 text-primary" />
-                 <h3 className="text-2xl md:text-3xl text-foreground flex-1">
-                   {l.title}
-                 </h3>
-                 {i === birthdayIndex && (
-                   <button
-                     onClick={() => setShowingLetter('first')}
-                     className="ml-auto text-primary hover:text-primary/80 transition-colors"
-                     aria-label="Próximo texto"
-                   >
-                     →
-                   </button>
-                 )}
-               </div>
-               <p className="text-foreground/80 leading-relaxed text-lg italic font-light whitespace-pre-line">
-                 {l.body}
-               </p>
-             </article>
-           ))}
-         </div>
-       </div>
-     </section>
-   );
- }
+   export const Letters = () => (
+  <section id="cartas" className="letters-desk">
+    <header><p className="dedication">Meus textinhos favoritos</p>
+      <h2>Os textinhos mais lindos que você já me mandou</h2>
+      <p className="letters-intro">Amor, cada texto aqui está exatamente igual aos que você mandou(até os erros de escritas), eu quis deixar assim de próposito porque queria manter a originalidade ksks</p>
+    </header>
+    <div className="envelopes">
+      {letters.map((letter) => (
+        <details key={letter.title} className="envelope">
+          <summary><span className="wax" aria-hidden="true">♡</span><span>{letter.title}</span><span className="fold" aria-hidden="true">⌄</span></summary>
+          <p>{letter.body}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+);
