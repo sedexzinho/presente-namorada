@@ -119,3 +119,84 @@ main article {
     transition-duration: 0.01ms !important;
   }
 }
+
+:root {
+  --foil: #ead1a2;
+  --ink: #381f2c;
+  --paper: #fbf1de;
+  --accent: 39 59% 72%;
+  --border: 329 21% 27%;
+  --muted-foreground: 340 15% 76%;
+}
+:focus-visible { outline: 3px solid #c98c43; outline-offset: 4px; }
+.keepsake-cover {
+  position: relative;
+  overflow: hidden;
+  padding: 0 clamp(1.3rem, 7vw, 8rem) 4rem;
+  color: var(--paper);
+  background: radial-gradient(ellipse at 75% 55%, #73394d 0%, transparent 52%),
+    repeating-linear-gradient(115deg, transparent 0 5px, #ffffff03 5px 6px), #25131e;
+}
+.cover-nav, .cover-spread, .album-spread, .contact-sheet { max-width: 72rem; margin-inline: auto; }
+.cover-nav, .cover-nav div, .album-controls { display: flex; align-items: center; }
+.cover-nav { justify-content: space-between; border-bottom: 1px solid #e4bf8b50; padding-block: 1rem; }
+.cover-nav div { gap: clamp(.8rem,3vw,2rem); }
+.cover-nav a { padding-block: .5rem; font-size: .95rem; }
+.cover-nav .monogram { color: var(--foil); font: italic 1.8rem Georgia, serif; }
+.cover-spread, .album-spread { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,6vw,6rem); align-items: center; }
+.cover-spread { min-height: 77svh; padding-top: 3rem; }
+.dedication { color: var(--foil); font-size: .88rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
+.cover-spread h1 { font-size: clamp(4rem,8.8vw,9rem); line-height: 1.05; letter-spacing: -.065em; margin: .18em 0; }
+.cover-spread h1 i { color: var(--foil); font-weight: 400; }
+.cover-script { color: #f0c2ca; font: 2.5rem 'Dancing Script', cursive; }
+.cover-button { display: inline-block; margin-top: 2rem; padding: .9rem 1.7rem; border-radius: 3rem; background: linear-gradient(120deg,#fff1cf,#dec094); color: var(--ink); font-weight: 500; }
+.portrait { position: relative; isolation: isolate; width: min(86%, 23rem); margin: 1rem auto; }
+.portrait img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 12rem 12rem .25rem .25rem; border: 1px solid var(--foil); padding: .45rem; background: #381f2c; }
+.portrait::before { content: ''; position: absolute; inset: -.8rem -.75rem 1.8rem; border: 1px solid #debd8980; border-radius: 14rem 14rem .3rem .3rem; transform: rotate(4deg); z-index: -1; }
+.portrait figcaption { text-align: center; margin-top: .65rem; font: italic 1.3rem 'Cormorant Garamond',Georgia,serif; color: var(--foil); }
+.album-room { background: var(--paper); color: var(--ink); padding: clamp(3rem,7vw,7rem) clamp(1.3rem,7vw,8rem); }
+.album-room .dedication, .letters-desk .dedication { color: #834254; }
+.album-room h2, .letters-desk h2 { font-size: clamp(2.8rem,6vw,5.5rem); line-height: 1; margin: .25em 0; }
+.album-caption { font: italic 1.65rem/1.3 'Cormorant Garamond',Georgia,serif; margin: 1rem 0; }
+.album-count { font-variant-numeric: tabular-nums; color: #744359; font-size: .95rem; }
+.album-controls { gap: .6rem; margin-top: 1rem; }
+.album-controls button { display: grid; place-items: center; border: 1px solid #aa8590; width: 3rem; height: 3rem; border-radius: 50%; }
+.album-controls button:hover { background: #ead8cf; }
+.album-print { padding: .65rem; background: #fffaf2; box-shadow: 0 16px 42px #49233227; transform: rotate(1deg); }
+.album-print img { width: 100%; height: clamp(18rem,52svh,32rem); object-fit: contain; background: #2b2026; animation: photo-develop .38s ease-out; }
+@keyframes photo-develop { from { opacity: .55; } to { opacity: 1; } }
+.contact-sheet { display: flex; gap: .5rem; overflow-x: auto; margin-top: 2rem; padding: .5rem .25rem .8rem; scrollbar-color: #986d79 transparent; }
+.contact-sheet button { flex: 0 0 3.75rem; border: 2px solid transparent; padding: 2px; }
+.contact-sheet [aria-pressed=true] { border-color: #813653; }
+.contact-sheet img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.anniversary-clock { background: radial-gradient(ellipse at top,#402435,#20131e 70%); }
+.anniversary-clock .grid > div { border: 1px solid #d2b28345; background: linear-gradient(145deg,#442c39,#291d28); padding-inline: .3rem; }
+.anniversary-clock .tabular-nums { font-family: 'Cormorant Garamond',Georgia,serif; }
+#historia img { border: 1px solid #c7a37877; border-radius: inherit; }
+.letters-desk { padding: clamp(4rem,8vw,8rem) 1.3rem; background: #f2e5d2; color: var(--ink); }
+.letters-desk header, .envelopes { max-width: 48rem; margin: auto; }
+.letters-intro { margin: 1.4rem 0 2rem; line-height: 1.65; max-width: 64ch; }
+.envelope { margin: .8rem 0; border: 1px solid #cbb59c; background: #fff8e9; box-shadow: 0 6px 15px #4923320d; }
+.envelope summary { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; cursor: pointer; font: 600 1.45rem/1.18 'Cormorant Garamond',Georgia,serif; }
+.envelope summary::-webkit-details-marker { display: none; }
+.wax { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 48% 54% 45% 50%; color: #ffe3c2; background: radial-gradient(at 35% 30%,#ac556d,#652540); box-shadow: inset 0 0 0 3px #ffffff22,0 2px 4px #49233244; }
+.fold { margin-left: auto; }
+.envelope[open] .fold { transform: rotate(180deg); }
+.envelope p { margin: 0 1.3rem; padding: 1.5rem 0 2rem; border-top: 1px solid #d7c5af; white-space: pre-line; overflow-wrap: anywhere; font: 1.15rem/1.8 Georgia,serif; }
+.birthday-finale > .max-w-2xl { border: 1px solid #d1b48b77; box-shadow: 0 0 0 6px #ffffff06,0 24px 65px #190e1c60; }
+.birthday-finale .space-y-5 { text-align: left; }
+@media (max-width: 700px) {
+  .cover-spread, .album-spread { grid-template-columns: 1fr; }
+  .cover-spread { text-align: center; gap: 2.5rem; }
+  .portrait { max-width: 17rem; }
+  .album-copy { display: grid; grid-template-columns: 1fr auto; column-gap: .4rem; }
+  .album-copy > :not(.album-controls) { grid-column: 1/-1; }
+  .album-controls { justify-self: start; }
+  .album-print img { height: min(52svh,24rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .cover-button, .portrait { transition: transform .35s ease; }
+  .cover-button:hover { transform: translateY(-2px); }
+  .portrait:hover { transform: rotate(-1deg); }
+}
