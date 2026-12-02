@@ -46,55 +46,34 @@ const photos = [
 
 export const PhotoGallery = () => {
   const [index, setIndex] = useState(0);
-  const total = photos.length;
-
-  const prev = () => setIndex((i) => (i - 1 + total) % total);
-  const next = () => setIndex((i) => (i + 1) % total);
-
   const current = photos[index];
+  const move = (step: number) => setIndex(i => (i + step + photos.length) % photos.length);
 
   return (
-    <section id="album" className="py-24 px-6 bg-gradient-soft">
-      <div className="max-w-2xl mx-auto">
-        <div className="text-center mb-12 animate-fade-up">
-          <p className="font-script text-3xl text-primary">Nós ♡</p>
-          <h2 className="mt-2 text-5xl">Nosso álbum</h2>
-        </div>
-
-        <div className="relative animate-fade-up">
-          <div className="overflow-hidden rounded-sm border-[10px] border-[#fff7ec] bg-black/25 shadow-petal h-[min(65svh,520px)]">
-            <img
-              key={index}
-              src={current.src}
-              alt={current.alt}
-              loading="lazy"
-              className="w-full h-full object-contain"
-            />
+    <section id="album" className="album-room">
+      <div className="album-spread">
+        <div className="album-copy">
+          <p className="dedication">Nós ♡</p>
+          <h2>Nosso álbum</h2>
+          <div aria-live="polite" aria-atomic="true">
+            <p className="album-caption">{current.caption}</p>
+            <p className="album-count">Foto {index + 1} de {photos.length}</p>
           </div>
-
-          <button
-            onClick={prev}
-            aria-label="Foto anterior"
-            className="absolute left-2 md:-left-6 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background text-foreground rounded-full p-3 shadow-petal backdrop-blur-sm transition-colors"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-
-          <button
-            onClick={next}
-            aria-label="Próxima foto"
-            className="absolute right-2 md:-right-6 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background text-foreground rounded-full p-3 shadow-petal backdrop-blur-sm transition-colors"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
+          <div className="album-controls">
+            <button onClick={() => move(-1)} aria-label="Foto anterior"><ChevronLeft /></button>
+            <button onClick={() => move(1)} aria-label="Próxima foto"><ChevronRight /></button>
+          </div>
         </div>
-
-        <div className="text-center mt-6 space-y-2">
-          <p className="font-script text-2xl text-primary">{current.caption}</p>
-          <p className="text-sm text-foreground/60">
-            {index + 1} / {total}
-          </p>
-        </div>
+        <figure className="album-print">
+          <img key={current.src} src={current.src} alt={current.caption} loading="lazy" />
+        </figure>
+      </div>
+      <div className="contact-sheet" aria-label="Escolher uma lembrança">
+        {photos.map((photo, i) => (
+          <button key={photo.src} aria-label={`Ver foto ${i + 1}: ${photo.caption}`} aria-pressed={i === index} onClick={() => setIndex(i)}>
+            <img src={photo.src} alt="" loading="lazy" />
+          </button>
+        ))}
       </div>
     </section>
   );
