@@ -54,20 +54,21 @@ export const PhotoGallery = () => {
   const current = photos[index];
 
   return (
-    <section className="py-24 px-6 bg-gradient-soft">
+    <section id="album" className="py-24 px-6 bg-gradient-soft">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-12 animate-fade-up">
-          <p className="font-script text-3xl text-primary">nós ♡</p>
+          <p className="font-script text-3xl text-primary">Nós ♡</p>
+          <h2 className="mt-2 text-5xl">Nosso álbum</h2>
         </div>
 
         <div className="relative animate-fade-up">
-          <div className="overflow-hidden rounded-3xl shadow-petal h-[500px]">
+          <div className="overflow-hidden rounded-sm border-[10px] border-[#fff7ec] bg-black/25 shadow-petal h-[min(65svh,520px)]">
             <img
               key={index}
               src={current.src}
               alt={current.alt}
               loading="lazy"
-              className="w-full h-full object-cover animate-fade-up"
+              className="w-full h-full object-contain"
             />
           </div>
 
