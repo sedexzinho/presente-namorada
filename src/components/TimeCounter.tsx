@@ -68,7 +68,7 @@ export const TimeCounter = () => {
   ];
 
   return (
-    <section className="py-24 px-6 bg-background">
+    <section className="anniversary-clock py-24 px-6 bg-background">
       <div className="max-w-3xl mx-auto text-center">
         <div className="mb-12 animate-fade-up">
           <p className="font-script text-2xl text-primary mb-2">
